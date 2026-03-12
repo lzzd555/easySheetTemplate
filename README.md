@@ -20,6 +20,68 @@ pip install easy-sheet-template
 pip install easy-sheet-template[ai]
 ```
 
+## AI 功能配置
+
+AI 功能使用 [Anthropic Claude API](https://www.anthropic.com/) 实现智能字段映射。
+
+### 1. 获取 API Key
+
+1. 访问 [Anthropic Console](https://console.anthropic.com/)
+2. 注册/登录账号
+3. 在 **API Keys** 页面创建新的 API Key
+
+### 2. 配置 API Key
+
+**方式一：环境变量（推荐）**
+
+```bash
+# macOS/Linux - 添加到 ~/.zshrc 或 ~/.bashrc
+export ANTHROPIC_API_KEY="sk-ant-api03-xxxxx"
+
+# Windows PowerShell
+$env:ANTHROPIC_API_KEY="sk-ant-api03-xxxxx"
+
+# Windows CMD
+set ANTHROPIC_API_KEY=sk-ant-api03-xxxxx
+```
+
+**方式二：CLI 参数**
+
+```bash
+easy-sheet-template fill template.xlsx data.xlsx --api-key "sk-ant-api03-xxxxx"
+```
+
+**方式三：Python 代码**
+
+```python
+from easy_sheet_template import EasySheetTemplate
+
+est = EasySheetTemplate(api_key="sk-ant-api03-xxxxx")
+```
+
+### 3. 验证配置
+
+```bash
+# 安装AI依赖
+pip install anthropic
+
+# 测试配置
+python -c "
+import os
+key = os.environ.get('ANTHROPIC_API_KEY', '')
+print(f'API Key 已配置: {bool(key)}')
+"
+```
+
+### 4. 无 AI 模式
+
+如果不配置 API Key，程序会自动使用**规则匹配**进行字段映射：
+
+```bash
+# 不配置API Key，使用规则匹配
+easy-sheet-template fill template.xlsx data.xlsx --no-ai
+```
+
 ## 快速开始
 
 ### CLI 使用
@@ -146,7 +208,7 @@ class EasySheetTemplate:
 
 ```bash
 # 克隆仓库
-git clone https://github.com/example/easySheetTemplate.git
+git clone https://github.com/lzzd555/easySheetTemplate.git
 cd easySheetTemplate
 
 # 安装开发依赖
