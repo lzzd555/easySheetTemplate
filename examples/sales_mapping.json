@@ -1,0 +1,10 @@
+{
+  "mappings": [
+    {"template_field": "日期", "source_field": "销售日期", "confidence": 1.0},
+    {"template_field": "产品名称", "source_field": "商品名", "confidence": 1.0},
+    {"template_field": "数量", "source_field": "销量", "confidence": 1.0},
+    {"template_field": "单价", "source_field": "价格", "confidence": 1.0},
+    {"template_field": "金额", "source_field": "", "confidence": 0.0},
+    {"template_field": "备注", "source_field": "说明", "confidence": 1.0}
+  ]
+}
